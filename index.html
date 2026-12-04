@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WriteWise AI – Smart Email & Letter Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="brand">✍️ WriteWise AI</div>
+  <div class="links">
+    <button class="tab active" data-tab="write">Write</button>
+    <button class="tab" data-tab="history">History</button>
+  </div>
+</nav>
+
+<main>
+<section id="write" class="panel">
+  <h1>Smart Email & Letter Generator</h1>
+  <p class="sub">Describe any situation. WriteWise AI writes it for you.</p>
+
+  <textarea id="request" rows="5" placeholder="e.g. I need to ask my college principal for permission to attend a 3-day workshop..."></textarea>
+
+  <div class="filters">
+    <label>Type
+      <select id="type">
+        <option value="email">Email</option><option value="formal letter">Formal letter</option>
+        <option value="informal letter">Informal letter</option><option value="professional message">Professional message</option>
+        <option value="message">Casual message</option>
+      </select></label>
+    <label>Tone
+      <select id="tone">
+        <option>professional</option><option>polite</option><option>friendly</option>
+        <option>formal</option><option>casual</option><option>assertive</option><option>apologetic</option>
+      </select></label>
+    <label>Language
+      <select id="language">
+        <option>English</option><option>Hindi</option><option>Kannada</option><option>Tamil</option><option>Telugu</option>
+        <option>Spanish</option><option>French</option><option>German</option>
+      </select></label>
+    <label>Length
+      <select id="length"><option>short</option><option selected>medium</option><option>long</option></select></label>
+  </div>
+
+  <div class="actions">
+    <button id="btnGenerate" class="primary">Generate</button>
+    <button id="btnVersions" class="secondary">3 Versions</button>
+    <button id="btnQuestions" class="secondary">Ask me questions</button>
+  </div>
+
+  <div id="questions" class="card hidden"></div>
+  <div id="error" class="error hidden"></div>
+  <div id="loader" class="loader hidden"><span></span> Writing...</div>
+  <div id="outputs"></div>
+</section>
+
+<section id="history" class="panel hidden">
+  <div class="row"><h1>Writing History</h1><button id="btnClear" class="secondary">Clear all</button></div>
+  <div id="historyList"></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
